@@ -1,0 +1,31 @@
+name: HitCheck
+version: '${project.version}'
+main: siozy.dev.hitcheck.HitCheck
+api-version: '1.16'
+author: Siozy
+
+depend:
+  - LunaSpring
+  - SateChat
+
+commands:
+  hitcheck:
+    aliases:
+      - check
+      - revise
+      - revises
+      - hcheck
+  confess:
+    aliases: []
+  anydesk:
+    aliases: []
+
+permissions:
+  hitcheck.admin:
+    default: op
+  hitcheck.staff:
+    default: op
+  hitcheck.sendcode:
+    default: op
+  hitcheck.confess:
+    default: op

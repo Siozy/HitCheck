@@ -1,0 +1,171 @@
+Check:
+  time: 300 # seconds
+  settings:
+    targetActions:
+      dropItem:
+        cancel: true
+        cancelMessage: "Нельзя выкидывать предметы по время проверки!"
+      interact:
+        cancel: true
+        cancelMessage: "Нельзя взаимодействовать с блоками во время проверки"
+      inventoryDrag:
+        cancel: true
+        cancelMessage: "Нельзя перемещать предметы во время проверки"
+      consume:
+        cancel: true
+        cancelMessage: "Нельзя использовать предметы во время проверки"
+      otherCommands:
+        cancel: true
+        whitelisted:
+          - "/confess"
+          - "/anydesk"
+        cancelMessage: "Нельзя использовать команды во время проверки"
+    location:
+      teleportOnStart: true
+      teleportType: RANDOM # RANDOM, LOCATION_ID, FIRST_FREE, RANDOM_FREE
+      # location: [location_id]
+  autoBan:
+    onTimeLeft:
+      enabled: true
+      additive_actions: [ ]
+    byWords:
+      enabled: true
+      confession:
+        type: EQUALS # CONTAINS, EQUALS
+        content:
+          - "Признаюсь"
+          - "Я чит"
+          - "Я использую читы"
+          - "Я читер"
+        additive_actions: [ ]
+      toxic:
+        type: EQUALS # CONTAINS, EQUALS
+        content:
+          - "нурик бустит"
+          - "сосите"
+          - "соси"
+          - "уебан"
+          - "лох"
+          - "дауны"
+        additive_actions: [ ]
+  actions:
+    onStart:
+      target: []
+      staff: # [target]
+        - "Вы начали проверку игрока [target]!"
+    onStop: # [target], [staff]
+      leave: [ ]
+      time_left: [ ]
+      confession: [ ]
+      auto_ban: [ ]
+      cheat_player: [ ]
+      fair_player: [ ]
+      force: [ ]
+
+ChatSettings:
+  formats:
+    fromTarget: "[Проверка] [target] -> [message]"
+    fromStaff: "[Проверка] [Проверяющий] -> [message]"
+    asSelf: "[Проверка] Вы -> [message]"
+
+strings:
+  enabled: "включено"
+  disabled: "выключено"
+
+Notifications:
+  title:
+    target:
+      enabled: true
+      content: "[TITLE] Тайтл [timeLeft] сек"
+      repeat:
+        enabled: true # включена ли функция повторения? true - да, повторяется раз в [delay] секунд, false - нет, отправляется 1 раз
+        delay: 3 # seconds
+    staff:
+      enabled: true
+      content: "[TITLE] Тайтл [timeLeft] [target] сек"
+      repeat:
+        enabled: true # включена ли функция повторения? true - да, повторяется раз в [delay] секунд, false - нет, отправляется 1 раз
+        delay: 3 # seconds
+  chat:
+    target:
+      enabled: true
+      content: # [player], [timeLeft]
+        - ""
+        - "Вы находитесь на проверке"
+        - "У вас осталось [timeLeft] секунд"
+        - "чтобы скинуть свой код из анидеска"
+        - ""
+        - "Вы можете признаться в читах, "
+        - "тем самым получите мнгновенную блокировку но"
+        - "[RUNCOMMAND] на меньший срок. *%*{E}[Признаться]*%*/confess*%*"
+      repeat:
+        enabled: true # включена ли функция повторения? true - да, повторяется раз в [delay] секунд, false - нет, отправляется 1 раз
+        delay: 3 # seconds
+    staff:
+      enabled: true
+      content: # [player], [timeLeft]
+        - "hello, [player], [timeLeft]"
+      repeat:
+        enabled: true # включена ли функция повторения? true - да, повторяется раз в [delay] секунд, false - нет, отправляется 1 раз
+        delay: 3 # seconds
+  bossBar:
+    onFreeze:
+      target: "Вы на проверке!"
+      staff: "Вы проверяете [target]!"
+    default:
+      target:
+        enabled: true
+        title: "Вы на проверке! [timeLeft]"
+        color: RED
+        style: SEGMENTED_20
+      staff:
+        enabled: true
+        title: "Вы проверяете: [target] | [timeLeft]сек осталось"
+        color: RED
+        style: SEGMENTED_20
+
+checks: 1
+
+messages:
+  reloaded: "reloaded"
+  youAreNotInCheck: "Вы не находитесь на проверке!"
+  youAreNotTarget: "Вы не являетесь подозреваемым"
+  anyDeskCode: "[code] код"
+  successSendAnyDesk: "Ваш код был успешно отправлен"
+  youAreNotChecking: "Вы никого не проверяете!"
+  noStopReasonSelected: "Вы не указали причину остановки проверки"
+  playerNotFound: "[player] not found"
+  cantCheckSelf: "Вы не можете вызвать на проверку самого себя"
+  alreadyChecking: "Вы уже проверяете игрока [player]!"
+  alreadyAtCheck: "Игрок уже на проверке у сотрудника [staff]!"
+  playerNotAtChecking: "Игрок [player] не проверяется!"
+  successAddTime: "success add time [additive] seconds"
+  successStop: "Успешно остановлена"
+  onSwitchFreezeStatus: "Успешно переключен статус [newStatus]"
+  successAddLocation: "success add location [x] [y] [z]"
+  statistic:
+    playerData:
+      staff:
+        - ""
+        - "{S}[🛡] &fИнформация о {S}[uuid]"
+        - "{S}- &fНикнейм: {S}[name]"
+        - "{S}- &fСтатус: [status]"
+        - ""
+        - "{S}- &fПройдено проверок: {S}[checks]"
+        - "{S}- &fИз них {E}негативных&f: {S}[negative] ([negativePercent]%)"
+        - "{S}- &fИз них {L}позитивных&f: {S}[positive] ([positivePercent]%)"
+        - "{S}- &fИз них {Y}нейтральных&f: {S}[undefined] ([undefinedPercent]%)"
+        - "{S}- &fПоследняя: {S}08.05.2026 21:16"
+        - ""
+        - "{S}- &fПроверенно игроков: {S}100"
+        - "{S}- &fИз них {E}нарушителей&f: {S}35 (35%)"
+        - "{S}- &fИз них {L}честных&f: {S}60 (60%)"
+        - "{S}- &fИз них {Y}нейтральных&f: {S}5 (5%)"
+        - "{S}- &fПоследняя: {S}08.05.2026 21:31"
+        - ""
+      default: [ ]
+    global: "global stats"
+
+
+
+

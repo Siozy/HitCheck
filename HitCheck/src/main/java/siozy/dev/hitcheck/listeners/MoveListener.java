@@ -1,0 +1,21 @@
+package siozy.dev.hitcheck.listeners;
+
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerMoveEvent;
+import org.novasparkle.lunaspring.API.events.LunaHandler;
+import siozy.dev.hitcheck.check.Check;
+import siozy.dev.hitcheck.manager.CheckManager;
+
+@LunaHandler
+public class MoveListener implements Listener {
+
+    @EventHandler
+    public void onMove(PlayerMoveEvent event) {
+        Player player = event.getPlayer();
+
+        Check check = CheckManager.getCheck(player, false);
+        if (check != null) event.setCancelled(true);
+    }
+}
